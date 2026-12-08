@@ -1,0 +1,659 @@
+
+/* ===== FIX FOOD CATEGORY LAYOUT ===== */
+
+.categories-section {
+  width: 100%;
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.categories-section,
+.categories-section * {
+  box-sizing: border-box;
+}
+
+.categories-section .categories {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+  align-items: stretch;
+}
+
+.categories-section .category-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 0 0 14px;
+  overflow: hidden;
+  border: 1px solid #eeeeee !important;
+  border-radius: 16px;
+  background: #ffffff !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+}
+
+.categories-section .category-card img {
+  display: block;
+  width: 100%;
+  height: 190px;
+  min-height: 190px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.categories-section .category-card h3 {
+  margin: 14px 8px 0;
+  text-align: center;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+/* Prevent content from creating a horizontal scrollbar */
+html,
+body,
+#root {
+  max-width: 100%;
+}
+
+body {
+  overflow-x: clip;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .categories-section .categories {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .categories-section .category-card img {
+    height: 160px;
+    min-height: 160px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .categories-section {
+    padding: 0 14px;
+  }
+
+  .categories-section .categories {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .categories-section .category-card img {
+    height: 125px;
+    min-height: 125px;
+  }
+
+  .categories-section .category-card h3 {
+    font-size: 15px;
+  }
+}
+
+/* ===== RESTAURANT CARD IMAGE FIX ===== */
+
+.restaurants-section {
+  width: 100%;
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.restaurants-section .restaurants {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+  width: 100%;
+}
+
+.restaurants-section .restaurant-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  padding: 0 0 18px;
+  overflow: hidden;
+  border: 1px solid #eeeeee;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  text-align: left;
+  cursor: pointer;
+}
+
+.restaurants-section .restaurant-card img {
+  display: block;
+  width: 100%;
+  height: 210px;
+  min-height: 210px;
+  flex-shrink: 0;
+  object-fit: cover;
+  object-position: center;
+}
+
+.restaurants-section .restaurant-card h3 {
+  margin: 14px 16px 6px;
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.restaurants-section .restaurant-card p {
+  margin: 0 16px;
+  color: #777777;
+  line-height: 1.5;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .restaurants-section .restaurants {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .restaurants-section .restaurant-card img {
+    height: 170px;
+    min-height: 170px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .restaurants-section {
+    padding: 0 14px;
+  }
+
+  .restaurants-section .restaurants {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .restaurants-section .restaurant-card img {
+    height: 200px;
+    min-height: 200px;
+  }
+}
+
+/* ==========================================
+   FOODIE LOGIN AND REGISTRATION PAGE
+========================================== */
+
+.auth-page {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #fffaf6;
+    color: #252525;
+}
+
+.auth-form-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 24px;
+}
+
+.auth-form {
+    width: 100%;
+    max-width: 430px;
+}
+
+.foodie-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 35px;
+    color: #ff5722;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.auth-form h1 {
+    margin: 0 0 12px;
+    font-size: clamp(30px, 4vw, 42px);
+    line-height: 1.2;
+}
+
+.auth-subtitle {
+    margin: 0 0 28px;
+    color: #777;
+    line-height: 1.6;
+}
+
+.auth-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-group label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.input-group input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 15px;
+    border: 1px solid #dedede;
+    border-radius: 10px;
+    outline: none;
+    background: #fff;
+    color: #252525;
+    font-size: 15px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-group input:focus {
+    border-color: #ff5722;
+    box-shadow: 0 0 0 3px rgba(255, 87, 34, 0.12);
+}
+
+.auth-button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: #ff5722;
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.auth-button:hover {
+    background: #e64a19;
+    transform: translateY(-1px);
+}
+
+.auth-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.or-divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 22px 0;
+    color: #999;
+}
+
+.or-divider::before,
+.or-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #e5e5e5;
+}
+
+.google-button {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 13px;
+    border: 1px solid #dedede;
+    border-radius: 10px;
+    background: white;
+    color: #333;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.google-button span {
+    font-weight: 800;
+    color: #4285f4;
+}
+
+.switch-text {
+    margin-top: 24px;
+    text-align: center;
+    color: #666;
+    font-size: 14px;
+}
+
+.switch-text button {
+    border: none;
+    background: transparent;
+    color: #ff5722;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.auth-image-section {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 100vh;
+    overflow: hidden;
+    background-color: #43251b;
+    background-image:
+        linear-gradient(
+            0deg,
+            rgba(20, 12, 8, 0.85) 0%,
+            rgba(20, 12, 8, 0.15) 75%
+        ),
+        url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1400&q=85");
+    background-position: center;
+    background-size: cover;
+}
+
+.image-overlay {
+    width: 100%;
+    padding: 55px;
+    color: #fff;
+}
+
+.image-content {
+    max-width: 500px;
+}
+
+.image-content h2 {
+    margin: 0 0 18px;
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.15;
+}
+
+.image-content p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+@media (max-width: 800px) {
+    .auth-page {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-form-section {
+        min-height: 100vh;
+        padding: 35px 22px;
+    }
+
+    .auth-image-section {
+        display: none;
+    }
+
+    .auth-form {
+        max-width: 460px;
+    }
+}
+
+/* ===== Foodie Footer Fix ===== */
+
+.footer {
+    background: #20232a;
+    color: #f5f5f5;
+    padding: 45px 7% 0;
+    margin-top: 70px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.footer-content {
+    max-width: 1250px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 50px;
+    padding-bottom: 35px;
+}
+
+.footer-brand h2 {
+    margin: 0 0 12px;
+    color: #ff5722;
+    font-size: 28px;
+}
+
+.footer-brand p {
+    margin: 0;
+    color: #c7c7c7;
+    line-height: 1.7;
+    max-width: 300px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.footer-links h3 {
+    color: #ffffff;
+    font-size: 17px;
+    margin: 0 0 8px;
+}
+
+.footer-links span {
+    display: inline-block;
+    color: #c7c7c7;
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-links span:hover {
+    color: #ff5722;
+    transform: translateX(4px);
+}
+
+.footer-bottom {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 18px 0;
+    border-top: 1px solid #41444b;
+    text-align: center;
+}
+
+.footer-bottom p {
+    margin: 0;
+    color: #bdbdbd;
+    font-size: 14px;
+}
+
+/* Responsive footer */
+@media (max-width: 700px) {
+    .footer {
+        padding: 35px 6% 0;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px 20px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 420px) {
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-brand {
+        grid-column: auto;
+    }
+}
+/* ==========================================
+   CLASSIC INTERACTIVE BUTTONS & HOVER POLISH
+========================================== */
+
+button,
+.nav-links span,
+.category-card,
+.restaurant-card {
+    transition:
+        transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.2s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+/* Navbar links */
+.nav-links span {
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+.nav-links span:hover {
+    background-color: #fff1e8;
+    color: #e85d04;
+    transform: translateY(-1px);
+}
+
+.nav-links span:active {
+    transform: translateY(0);
+}
+
+/* Primary classic button (Order Now, Place Order, etc.) */
+.primary-button,
+.place-order-button {
+    box-shadow: 0 6px 16px rgba(232, 93, 4, 0.26);
+    letter-spacing: 0.2px;
+}
+
+.primary-button:hover,
+.place-order-button:hover {
+    background-color: #d64e00;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(232, 93, 4, 0.34);
+}
+
+.primary-button:active,
+.place-order-button:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 10px rgba(232, 93, 4, 0.22);
+}
+
+/* Secondary classic outline button (My Orders, Back to Cart) */
+.secondary-button,
+.back-cart-button {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    letter-spacing: 0.2px;
+}
+
+.secondary-button:hover,
+.back-cart-button:hover {
+    background-color: #fff3eb;
+    border-color: #e85d04;
+    color: #d64e00;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(232, 93, 4, 0.14);
+}
+
+.secondary-button:active,
+.back-cart-button:active {
+    transform: translateY(0);
+}
+
+/* Profile, Logout, Login, Admin buttons in navbar */
+.profile-section button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(232, 93, 4, 0.24);
+}
+
+.profile-section button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(232, 93, 4, 0.16);
+}
+
+/* Category & Restaurant cards interactive lift + gentle image zoom */
+.categories-section .category-card:hover,
+.restaurants-section .restaurant-card:hover {
+    transform: translateY(-5px);
+    border-color: #ffd4b8 !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+.categories-section .category-card img,
+.restaurants-section .restaurant-card img {
+    transition: transform 0.35s ease;
+}
+
+.categories-section .category-card:hover img,
+.restaurants-section .restaurant-card:hover img {
+    transform: scale(1.04);
+}
+
+/* Keyboard accessibility focus ring */
+button:focus-visible {
+    outline: 2px solid #e85d04;
+    outline-offset: 2px;
+}
+/* ==========================================
+   THEME: WARM IVORY & TERRACOTTA
+========================================== */
+
+html,
+body,
+#root,
+.home-page,
+.checkout-page,
+.cart-page,
+.orders-page,
+.restaurant-page,
+.auth-page {
+    background-color: #f3eae0 !important;
+    color: #241e1a;
+}
+
+.navbar {
+    background: rgba(255, 252, 248, 0.96) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #e4d4c3;
+    box-shadow: 0 3px 14px rgba(74, 46, 22, 0.06);
+}
+
+.hero-section {
+    background: linear-gradient(135deg, #f6ede2 0%, #ead8c5 100%) !important;
+    border-bottom: 1px solid #e4d4c3;
+}
+
+.categories-section .category-card,
+.restaurants-section .restaurant-card,
+.checkout-card,
+.checkout-summary {
+    background-color: #ffffff !important;
+    border-color: #e4d4c3 !important;
+    box-shadow: 0 8px 24px rgba(74, 46, 22, 0.08);
+}
+
+input[type="search"],
+.input-group input {
+    background-color: #ffffff !important;
+    border-color: #decab5 !important;
+}
+
+input[type="search"]:focus,
+.input-group input:focus {
+    border-color: #e85d04 !important;
+    box-shadow: 0 0 0 3px rgba(232, 93, 4, 0.16);
+    outline: none;
+}
