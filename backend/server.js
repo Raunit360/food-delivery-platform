@@ -16,6 +16,25 @@ const foodRoutes = require("./routes/food");
 const app = express();
 
 // ======================================================
+// ALLOWED ORIGINS (Local + Live Vercel Frontend)
+// ======================================================
+
+const envFrontendUrl = (process.env.FRONTEND_URL || "").trim().replace(/\/+$/, "");
+
+const allowedOrigins = [
+    "http://localhost:5173",
+    "http://localhost:5174",
+    "https://foodie-six-ashen.vercel.app",
+    envFrontendUrl
+].filter(Boolean);
+
+const corsOptions = {
+    origin: allowedOrigins,
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"]
+};
+
+// ======================================================
 // HTTP SERVER
 // ======================================================
 
@@ -26,13 +45,7 @@ const server = http.createServer(app);
 // ======================================================
 
 const io = new Server(server, {
-    cors: {
-        origin: [
-            "http://localhost:5173",
-            "http://localhost:5174"
-        ],
-        methods: ["GET", "POST"]
-    }
+    cors: corsOptions
 });
 
 // Make Socket.IO available inside Express routes
@@ -42,15 +55,7 @@ app.set("io", io);
 // MIDDLEWARE
 // ======================================================
 
-app.use(
-    cors({
-        origin: [
-            "http://localhost:5173",
-            "http://localhost:5174"
-        ]
-    })
-);
-
+app.use(cors(corsOptions));
 app.use(express.json());
 
 // ======================================================
@@ -58,29 +63,17 @@ app.use(express.json());
 // ======================================================
 
 io.on("connection", (socket) => {
-
-    console.log(
-        "Socket connected:",
-        socket.id
-    );
+    console.log("Socket connected:", socket.id);
 
     // Customer joins their order room
     socket.on("joinOrder", (orderId) => {
-
         socket.join(`order_${orderId}`);
-
-        console.log(
-            `Socket ${socket.id} joined order_${orderId}`
-        );
+        console.log(`Socket ${socket.id} joined order_${orderId}`);
     });
 
     // Customer disconnects
     socket.on("disconnect", () => {
-
-        console.log(
-            "Socket disconnected:",
-            socket.id
-        );
+        console.log("Socket disconnected:", socket.id);
     });
 });
 
@@ -88,35 +81,18 @@ io.on("connection", (socket) => {
 // ROUTES
 // ======================================================
 
-app.use(
-    "/api/auth",
-    authRoutes
-);
-
-app.use(
-    "/api/orders",
-    orderRoutes
-);
-
-app.use(
-    "/api/restaurants",
-    restaurantRoutes
-);
-
-app.use(
-    "/api/foods",
-    foodRoutes
-);
+app.use("/api/auth", authRoutes);
+app.use("/api/orders", orderRoutes);
+app.use("/api/restaurants", restaurantRoutes);
+app.use("/api/foods", foodRoutes);
 
 // ======================================================
 // HOME ROUTE
 // ======================================================
 
 app.get("/", (req, res) => {
-
     res.status(200).json({
-        message:
-            "Food Delivery API is running!"
+        message: "Food Delivery API is running!"
     });
 });
 
@@ -130,19 +106,9 @@ connectDB();
 // SERVER
 // ======================================================
 
-const PORT =
-    process.env.PORT || 5000;
+const PORT = process.env.PORT || 5000;
 
-server.listen(
-    PORT,
-    () => {
-
-        console.log(
-            `Server running on http://localhost:${PORT}`
-        );
-
-        console.log(
-            "Socket.IO server is ready"
-        );
-    }
-);
+server.listen(PORT, () => {
+    console.log(`Server running on http://localhost:${PORT}`);
+    console.log("Socket.IO server is ready");
+});
