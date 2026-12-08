@@ -33,7 +33,7 @@ function Orders() {
             setError("");
 
             const response = await fetch(
-                `http://localhost:5000/api/orders/${userId}`,
+                `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/orders/${userId}`,
                 {
                     method: "GET",
                     headers: {
@@ -72,7 +72,7 @@ function Orders() {
     useEffect(() => {
         if (!orders.length) return;
 
-        const socket = io("http://localhost:5000");
+        const socket = io((import.meta.env.VITE_API_URL || "http://localhost:5000"));
 
         socket.on("connect", () => {
             orders.forEach((order) => {

@@ -131,7 +131,7 @@ function Home() {
                 setRestaurantsLoading(true);
 
                 const restaurantResponse = await fetch(
-                    "http://localhost:5000/api/restaurants"
+                    (import.meta.env.VITE_API_URL || "http://localhost:5000") + "/api/restaurants"
                 );
 
                 if (!restaurantResponse.ok) {
@@ -149,7 +149,7 @@ function Home() {
                 setRestaurants(restaurantList);
 
                 const foodResponse = await fetch(
-                    "http://localhost:5000/api/foods"
+                    (import.meta.env.VITE_API_URL || "http://localhost:5000") + "/api/foods"
                 );
 
                 if (foodResponse.ok) {

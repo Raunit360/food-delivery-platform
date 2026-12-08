@@ -23,7 +23,7 @@ function Restaurant() {
 
                 // Get all restaurants
                 const restaurantResponse = await fetch(
-                    "http://localhost:5000/api/restaurants"
+                    (import.meta.env.VITE_API_URL || "http://localhost:5000") + "/api/restaurants"
                 );
 
                 const restaurantData =
@@ -61,7 +61,7 @@ function Restaurant() {
 
                 // Get foods for this restaurant
                 const foodResponse = await fetch(
-                    `http://localhost:5000/api/foods/restaurant/${foundRestaurant._id}`
+                    `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/foods/restaurant/${foundRestaurant._id}`
                 );
 
                 const foodData =

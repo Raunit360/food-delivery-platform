@@ -17,8 +17,8 @@ function Login() {
 
         try {
             const endpoint = isLogin
-                ? "http://localhost:5000/api/auth/login"
-                : "http://localhost:5000/api/auth/register";
+                ? (import.meta.env.VITE_API_URL || "http://localhost:5000") + "/api/auth/login"
+                : (import.meta.env.VITE_API_URL || "http://localhost:5000") + "/api/auth/register";
 
             const requestBody = isLogin
                 ? { email: email.trim().toLowerCase(), password }

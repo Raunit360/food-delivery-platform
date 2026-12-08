@@ -42,7 +42,7 @@ function AdminFoods() {
             setLoading(true);
 
             const response = await fetch(
-                "http://localhost:5000/api/foods"
+                (import.meta.env.VITE_API_URL || "http://localhost:5000") + "/api/foods"
             );
 
             const data = await response.json();
@@ -71,7 +71,7 @@ function AdminFoods() {
     const fetchRestaurants = async () => {
         try {
             const response = await fetch(
-                "http://localhost:5000/api/restaurants"
+                (import.meta.env.VITE_API_URL || "http://localhost:5000") + "/api/restaurants"
             );
 
             const data = await response.json();
@@ -218,8 +218,8 @@ function AdminFoods() {
 
         try {
             const url = editingId
-                ? `http://localhost:5000/api/foods/${editingId}`
-                : "http://localhost:5000/api/foods";
+                ? `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/foods/${editingId}`
+                : (import.meta.env.VITE_API_URL || "http://localhost:5000") + "/api/foods";
 
             const method = editingId
                 ? "PUT"
@@ -300,7 +300,7 @@ function AdminFoods() {
         try {
             const response =
                 await fetch(
-                    `http://localhost:5000/api/foods/${id}`,
+                    `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/foods/${id}`,
                     {
                         method: "DELETE",
                         headers: getAuthHeaders()

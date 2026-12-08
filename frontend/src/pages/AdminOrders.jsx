@@ -22,7 +22,7 @@ function AdminOrders() {
             }
 
             const response = await fetch(
-                "http://localhost:5000/api/orders/all",
+                (import.meta.env.VITE_API_URL || "http://localhost:5000") + "/api/orders/all",
                 {
                     headers: {
                         Authorization: `Bearer ${token}`
@@ -63,7 +63,7 @@ function AdminOrders() {
             }
 
             const response = await fetch(
-                `http://localhost:5000/api/orders/order/${orderId}/status`,
+                `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/orders/order/${orderId}/status`,
                 {
                     method: "PUT",
                     headers: {

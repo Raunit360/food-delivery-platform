@@ -28,7 +28,7 @@ function AdminRestaurants() {
             setLoading(true);
 
             const response = await fetch(
-                "http://localhost:5000/api/restaurants"
+                (import.meta.env.VITE_API_URL || "http://localhost:5000") + "/api/restaurants"
             );
 
             const data = await response.json();
@@ -135,8 +135,8 @@ function AdminRestaurants() {
 
         try {
             const url = editingId
-                ? `http://localhost:5000/api/restaurants/${editingId}`
-                : "http://localhost:5000/api/restaurants";
+                ? `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/restaurants/${editingId}`
+                : (import.meta.env.VITE_API_URL || "http://localhost:5000") + "/api/restaurants";
 
             const method = editingId ? "PUT" : "POST";
 
@@ -198,7 +198,7 @@ function AdminRestaurants() {
 
         try {
             const response = await fetch(
-                `http://localhost:5000/api/restaurants/${id}`,
+                `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/restaurants/${id}`,
                 {
                     method: "DELETE"
                 }
