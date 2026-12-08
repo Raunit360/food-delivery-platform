@@ -1,7 +1,7 @@
-
+﻿
 import { useCallback, useEffect, useState } from "react";
 
-const API_URL = "http://localhost:5000/api/orders";
+const API_URL = (import.meta.env.VITE_API_URL || (import.meta.env.VITE_API_URL || "http://localhost:5000")) + "/api/orders";
 
 function AdminOrders() {
     const [orders, setOrders] = useState([]);
@@ -269,7 +269,7 @@ function AdminOrders() {
 
                                     <div>
                                         <strong style={{ fontSize: "20px" }}>
-                                            ₹{Number(order.total || 0).toFixed(2)}
+                                            â‚¹{Number(order.total || 0).toFixed(2)}
                                         </strong>
                                         <p style={{ margin: "6px 0", color: "#666" }}>
                                             Payment: {order.paymentMethod || "COD"}
@@ -299,10 +299,10 @@ function AdminOrders() {
                                             }}
                                         >
                                             <span>
-                                                {item.name} × {item.quantity}
+                                                {item.name} Ã— {item.quantity}
                                             </span>
                                             <span>
-                                                ₹
+                                                â‚¹
                                                 {(
                                                     Number(item.price || 0) *
                                                     Number(item.quantity || 0)
@@ -319,7 +319,7 @@ function AdminOrders() {
                                         <p style={{ margin: 0, color: "#666" }}>
                                             {order.address.name}
                                             {order.address.phone
-                                                ? ` · ${order.address.phone}`
+                                                ? ` Â· ${order.address.phone}`
                                                 : ""}
                                         </p>
                                         <p style={{ margin: "4px 0", color: "#666" }}>

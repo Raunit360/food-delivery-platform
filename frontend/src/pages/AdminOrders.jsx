@@ -1,4 +1,4 @@
-
+﻿
 import { useCallback, useEffect, useState } from "react";
 
 function AdminOrders() {
@@ -22,7 +22,7 @@ function AdminOrders() {
             }
 
             const response = await fetch(
-                "http://localhost:5000/api/orders/all",
+                (import.meta.env.VITE_API_URL || (import.meta.env.VITE_API_URL || "http://localhost:5000")) + "/api/orders/all",
                 {
                     headers: {
                         Authorization: `Bearer ${token}`
@@ -63,7 +63,7 @@ function AdminOrders() {
             }
 
             const response = await fetch(
-                `http://localhost:5000/api/orders/order/${orderId}/status`,
+                `${import.meta.env.VITE_API_URL || (import.meta.env.VITE_API_URL || "http://localhost:5000")}/api/orders/order/${orderId}/status`,
                 {
                     method: "PUT",
                     headers: {
@@ -115,7 +115,7 @@ function AdminOrders() {
             <div className="admin-orders-page">
                 <div className="admin-orders-header">
                     <div>
-                        <h1>📦 Order Management</h1>
+                        <h1>ðŸ“¦ Order Management</h1>
                         <p>Loading customer orders...</p>
                     </div>
                 </div>
@@ -131,7 +131,7 @@ function AdminOrders() {
             {/* HEADER */}
             <div className="admin-orders-header">
                 <div>
-                    <h1>📦 Order Management</h1>
+                    <h1>ðŸ“¦ Order Management</h1>
                     <p>Manage customer orders and update their status.</p>
                 </div>
 
@@ -140,7 +140,7 @@ function AdminOrders() {
                     className="admin-refresh-button"
                     disabled={loading}
                 >
-                    ↻ Refresh
+                    â†» Refresh
                 </button>
             </div>
 
@@ -196,7 +196,7 @@ function AdminOrders() {
                             marginBottom: "15px"
                         }}
                     >
-                        📦
+                        ðŸ“¦
                     </div>
                     <h2>No orders found</h2>
                     <p>There are currently no customer orders.</p>
@@ -251,7 +251,7 @@ function AdminOrders() {
                                 marginTop: "18px"
                             }}
                         >
-                            <strong>📍 Delivery Address</strong>
+                            <strong>ðŸ“ Delivery Address</strong>
 
                             <p
                                 style={{
@@ -261,7 +261,7 @@ function AdminOrders() {
                                 }}
                             >
                                 {order.address?.name}
-                                {" • "}
+                                {" â€¢ "}
                                 {order.address?.phone}
                             </p>
 
@@ -297,11 +297,11 @@ function AdminOrders() {
                                         <p>
                                             Quantity: {item.quantity}
                                         </p>
-                                        <p>₹{item.price} each</p>
+                                        <p>â‚¹{item.price} each</p>
                                     </div>
 
                                     <strong>
-                                        ₹
+                                        â‚¹
                                         {(
                                             Number(item.price) *
                                             Number(item.quantity)
@@ -334,10 +334,10 @@ function AdminOrders() {
 
                                 <strong>
                                     {order.paymentMethod === "cod"
-                                        ? "💵 Cash on Delivery"
+                                        ? "ðŸ’µ Cash on Delivery"
                                         : order.paymentMethod === "upi"
-                                          ? "📱 UPI"
-                                          : "💳 Card"}
+                                          ? "ðŸ“± UPI"
+                                          : "ðŸ’³ Card"}
                                 </strong>
                             </div>
 
@@ -350,7 +350,7 @@ function AdminOrders() {
                             >
                                 Total:{" "}
                                 <strong>
-                                    ₹{Number(order.total).toFixed(2)}
+                                    â‚¹{Number(order.total).toFixed(2)}
                                 </strong>
                             </div>
                         </div>
@@ -395,3 +395,5 @@ function AdminOrders() {
 }
 
 export default AdminOrders;
+
+
