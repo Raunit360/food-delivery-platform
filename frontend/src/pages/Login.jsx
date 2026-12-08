@@ -1,4 +1,4 @@
-﻿
+
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -17,8 +17,8 @@ function Login() {
 
         try {
             const endpoint = isLogin
-                ? (import.meta.env.VITE_API_URL || (import.meta.env.VITE_API_URL || "http://localhost:5000")) + "/api/auth/login"
-                : (import.meta.env.VITE_API_URL || (import.meta.env.VITE_API_URL || "http://localhost:5000")) + "/api/auth/register";
+                ? "http://localhost:5000/api/auth/login"
+                : "http://localhost:5000/api/auth/register";
 
             const requestBody = isLogin
                 ? { email: email.trim().toLowerCase(), password }
@@ -103,7 +103,7 @@ function Login() {
             <div className="auth-form-section">
                 <div className="auth-form">
                     <div className="foodie-logo">
-                        ðŸ‘¨â€ðŸ³ <span>Foodie</span>
+                        👨‍🍳 <span>Foodie</span>
                     </div>
 
                     <h1>
@@ -223,5 +223,3 @@ function Login() {
 }
 
 export default Login;
-
-

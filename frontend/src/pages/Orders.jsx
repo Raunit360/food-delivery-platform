@@ -1,4 +1,4 @@
-﻿import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { io } from "socket.io-client";
 import Navbar from "../components/Navbar";
@@ -33,7 +33,7 @@ function Orders() {
             setError("");
 
             const response = await fetch(
-                `${import.meta.env.VITE_API_URL || (import.meta.env.VITE_API_URL || "http://localhost:5000")}/api/orders/${userId}`,
+                `http://localhost:5000/api/orders/${userId}`,
                 {
                     method: "GET",
                     headers: {
@@ -72,7 +72,7 @@ function Orders() {
     useEffect(() => {
         if (!orders.length) return;
 
-        const socket = io((import.meta.env.VITE_API_URL || (import.meta.env.VITE_API_URL || "http://localhost:5000")));
+        const socket = io("http://localhost:5000");
 
         socket.on("connect", () => {
             orders.forEach((order) => {
@@ -136,12 +136,12 @@ function Orders() {
                         <p>Track your food orders in real time.</p>
                     </div>
 
-                    <span className="order-status">âš¡ Live Tracking</span>
+                    <span className="order-status">⚡ Live Tracking</span>
                 </div>
 
                 {error && (
                     <div className="no-orders">
-                        <h2>âš ï¸ {error}</h2>
+                        <h2>⚠️ {error}</h2>
                         {error.toLowerCase().includes("log in") ||
                         error.toLowerCase().includes("session") ? (
                             <button onClick={() => navigate("/login")}>
@@ -157,7 +157,7 @@ function Orders() {
 
                 {!error && orders.length === 0 && (
                     <div className="no-orders">
-                        <div>ðŸ½ï¸</div>
+                        <div>🍽️</div>
                         <h2>No Orders Yet</h2>
                         <p>You haven't placed any food orders yet.</p>
                         <button onClick={() => navigate("/")}>
@@ -222,13 +222,13 @@ function Orders() {
                                                     <div>
                                                         <h4>{item.name}</h4>
                                                         <p>
-                                                            â‚¹{item.price} Ã—{" "}
+                                                            ₹{item.price} ×{" "}
                                                             {item.quantity}
                                                         </p>
                                                     </div>
 
                                                     <strong>
-                                                        â‚¹
+                                                        ₹
                                                         {(
                                                             Number(item.price) *
                                                             Number(item.quantity)
@@ -248,10 +248,10 @@ function Orders() {
                                                 </strong>
                                             </p>
                                             <p>
-                                                ðŸ“ž {order.address.phone}
+                                                📞 {order.address.phone}
                                             </p>
                                             <p>
-                                                ðŸ“ {order.address.address}
+                                                📍 {order.address.address}
                                             </p>
                                             <p>
                                                 {order.address.city} -{" "}
@@ -268,7 +268,7 @@ function Orders() {
                                     <div className="order-summary-row">
                                         <span>Subtotal</span>
                                         <span>
-                                            â‚¹
+                                            ₹
                                             {Number(
                                                 order.subtotal || 0
                                             ).toFixed(2)}
@@ -278,7 +278,7 @@ function Orders() {
                                     <div className="order-summary-row">
                                         <span>Delivery Fee</span>
                                         <span>
-                                            â‚¹
+                                            ₹
                                             {Number(
                                                 order.deliveryFee || 0
                                             ).toFixed(2)}
@@ -289,7 +289,7 @@ function Orders() {
                                         <div className="order-summary-row discount">
                                             <span>Discount</span>
                                             <span>
-                                                -â‚¹
+                                                -₹
                                                 {Number(
                                                     order.discount
                                                 ).toFixed(2)}
@@ -302,7 +302,7 @@ function Orders() {
                                     <div className="order-total">
                                         <span>Total</span>
                                         <strong>
-                                            â‚¹
+                                            ₹
                                             {Number(
                                                 order.total || 0
                                             ).toFixed(2)}
@@ -310,7 +310,7 @@ function Orders() {
                                     </div>
 
                                     <div className="payment-info">
-                                        <span>ðŸ’³</span>
+                                        <span>💳</span>
                                         <div>
                                             <strong>Payment</strong>
                                             <small>
@@ -340,7 +340,7 @@ function Orders() {
                                                     textAlign: "center"
                                                 }}
                                             >
-                                                âŒ Order Cancelled
+                                                ❌ Order Cancelled
                                             </div>
                                         ) : (
                                             statuses.map((status, index) => (
@@ -357,8 +357,8 @@ function Orders() {
                                                         style={{ fontSize: "22px" }}
                                                     >
                                                         {statusIndex >= index
-                                                            ? "âœ…"
-                                                            : "âšª"}
+                                                            ? "✅"
+                                                            : "⚪"}
                                                     </span>
 
                                                     <div>
@@ -392,7 +392,7 @@ function Orders() {
             <footer className="footer">
                 <div className="footer-content">
                     <div className="footer-brand">
-                        <h2>ðŸ‘¨â€ðŸ³ Foodie</h2>
+                        <h2>👨‍🍳 Foodie</h2>
                         <p>Delicious food delivered to your doorstep.</p>
                     </div>
 
@@ -412,7 +412,7 @@ function Orders() {
                 </div>
 
                 <div className="footer-bottom">
-                    <p>Â© 2026 Foodie. All rights reserved.</p>
+                    <p>© 2026 Foodie. All rights reserved.</p>
                 </div>
             </footer>
         </div>
@@ -420,4 +420,3 @@ function Orders() {
 }
 
 export default Orders;
-

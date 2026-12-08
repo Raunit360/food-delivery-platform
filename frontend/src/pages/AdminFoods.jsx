@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 function AdminFoods() {
     const [foods, setFoods] = useState([]);
@@ -42,7 +42,7 @@ function AdminFoods() {
             setLoading(true);
 
             const response = await fetch(
-                (import.meta.env.VITE_API_URL || (import.meta.env.VITE_API_URL || "http://localhost:5000")) + "/api/foods"
+                "http://localhost:5000/api/foods"
             );
 
             const data = await response.json();
@@ -71,7 +71,7 @@ function AdminFoods() {
     const fetchRestaurants = async () => {
         try {
             const response = await fetch(
-                (import.meta.env.VITE_API_URL || (import.meta.env.VITE_API_URL || "http://localhost:5000")) + "/api/restaurants"
+                "http://localhost:5000/api/restaurants"
             );
 
             const data = await response.json();
@@ -218,8 +218,8 @@ function AdminFoods() {
 
         try {
             const url = editingId
-                ? `${import.meta.env.VITE_API_URL || (import.meta.env.VITE_API_URL || "http://localhost:5000")}/api/foods/${editingId}`
-                : (import.meta.env.VITE_API_URL || (import.meta.env.VITE_API_URL || "http://localhost:5000")) + "/api/foods";
+                ? `http://localhost:5000/api/foods/${editingId}`
+                : "http://localhost:5000/api/foods";
 
             const method = editingId
                 ? "PUT"
@@ -300,7 +300,7 @@ function AdminFoods() {
         try {
             const response =
                 await fetch(
-                    `${import.meta.env.VITE_API_URL || (import.meta.env.VITE_API_URL || "http://localhost:5000")}/api/foods/${id}`,
+                    `http://localhost:5000/api/foods/${id}`,
                     {
                         method: "DELETE",
                         headers: getAuthHeaders()
@@ -407,7 +407,7 @@ function AdminFoods() {
                         className="admin-refresh-button"
                         onClick={fetchFoods}
                     >
-                        â†» Refresh
+                        ↻ Refresh
                     </button>
 
                     <button
@@ -440,7 +440,7 @@ function AdminFoods() {
                             className="admin-close-button"
                             onClick={closeForm}
                         >
-                            Ã—
+                            ×
                         </button>
 
                     </div>
@@ -780,7 +780,7 @@ function AdminFoods() {
                                             ) : (
 
                                                 <div className="admin-no-food-image">
-                                                    ðŸ½ï¸
+                                                    🍽️
                                                 </div>
 
                                             )}
@@ -834,7 +834,7 @@ function AdminFoods() {
                                             </p>
 
                                             <p className="admin-food-restaurant">
-                                                ðŸª{" "}
+                                                🏪{" "}
                                                 {getRestaurantName(
                                                     food.restaurant
                                                 )}
@@ -849,14 +849,14 @@ function AdminFoods() {
                                             <div className="admin-food-info">
 
                                                 <span className="admin-food-price">
-                                                    â‚¹
+                                                    ₹
                                                     {
                                                         food.price
                                                     }
                                                 </span>
 
                                                 <span>
-                                                    â­{" "}
+                                                    ⭐{" "}
                                                     {
                                                         food.rating
                                                     }
@@ -876,7 +876,7 @@ function AdminFoods() {
                                                         )
                                                     }
                                                 >
-                                                    âœï¸ Edit
+                                                    ✏️ Edit
                                                 </button>
 
                                                 <button
@@ -887,7 +887,7 @@ function AdminFoods() {
                                                         )
                                                     }
                                                 >
-                                                    ðŸ—‘ï¸ Delete
+                                                    🗑️ Delete
                                                 </button>
 
                                             </div>
@@ -910,4 +910,3 @@ function AdminFoods() {
 }
 
 export default AdminFoods;
-

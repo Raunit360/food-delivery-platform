@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 const NavIcon = ({ children }) => (
@@ -131,7 +131,7 @@ function Home() {
                 setRestaurantsLoading(true);
 
                 const restaurantResponse = await fetch(
-                    (import.meta.env.VITE_API_URL || (import.meta.env.VITE_API_URL || "http://localhost:5000")) + "/api/restaurants"
+                    "http://localhost:5000/api/restaurants"
                 );
 
                 if (!restaurantResponse.ok) {
@@ -149,7 +149,7 @@ function Home() {
                 setRestaurants(restaurantList);
 
                 const foodResponse = await fetch(
-                    (import.meta.env.VITE_API_URL || (import.meta.env.VITE_API_URL || "http://localhost:5000")) + "/api/foods"
+                    "http://localhost:5000/api/foods"
                 );
 
                 if (foodResponse.ok) {
@@ -262,7 +262,7 @@ function Home() {
                     onClick={() => navigate("/")}
                     style={{ cursor: "pointer" }}
                 >
-                    ðŸ‘¨â€ðŸ³ <span>Foodie</span>
+                    👨‍🍳 <span>Foodie</span>
                 </div>
 
                 <div className="nav-links">
@@ -387,7 +387,7 @@ function Home() {
                 <div className="hero-content">
                     <div className="hero-text">
                         <p className="hero-small-text">
-                            ðŸ½ï¸ Delicious food is waiting
+                            🍽️ Delicious food is waiting
                         </p>
 
                         <h1>
@@ -446,7 +446,7 @@ function Home() {
                 }}
             >
                 <h2 style={{ textAlign: "center", marginBottom: "15px" }}>
-                    Find your favourite food ðŸ•
+                    Find your favourite food 🍕
                 </h2>
 
                 <input
@@ -488,7 +488,7 @@ function Home() {
                                         cursor: "pointer"
                                     }}
                                 >
-                                    <strong>ðŸ´ {restaurant.name}</strong>
+                                    <strong>🍴 {restaurant.name}</strong>
                                     <p style={{ color: "#777", margin: "5px 0" }}>
                                         {restaurant.cuisine}
                                     </p>
@@ -556,14 +556,14 @@ function Home() {
                                                     fontSize: "28px"
                                                 }}
                                             >
-                                                ðŸ½ï¸
+                                                🍽️
                                             </div>
                                         )}
 
                                         <div>
                                             <strong>{food.name}</strong>
                                             <p style={{ margin: "5px 0" }}>
-                                                â‚¹{food.price}
+                                                ₹{food.price}
                                             </p>
                                             <small style={{ color: "#777" }}>
                                                 {restaurant?.name || "View restaurant"}
@@ -641,4 +641,3 @@ function Home() {
 }
 
 export default Home;
-

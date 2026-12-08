@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 function AdminRestaurants() {
     const [restaurants, setRestaurants] = useState([]);
@@ -28,7 +28,7 @@ function AdminRestaurants() {
             setLoading(true);
 
             const response = await fetch(
-                (import.meta.env.VITE_API_URL || (import.meta.env.VITE_API_URL || "http://localhost:5000")) + "/api/restaurants"
+                "http://localhost:5000/api/restaurants"
             );
 
             const data = await response.json();
@@ -135,8 +135,8 @@ function AdminRestaurants() {
 
         try {
             const url = editingId
-                ? `${import.meta.env.VITE_API_URL || (import.meta.env.VITE_API_URL || "http://localhost:5000")}/api/restaurants/${editingId}`
-                : (import.meta.env.VITE_API_URL || (import.meta.env.VITE_API_URL || "http://localhost:5000")) + "/api/restaurants";
+                ? `http://localhost:5000/api/restaurants/${editingId}`
+                : "http://localhost:5000/api/restaurants";
 
             const method = editingId ? "PUT" : "POST";
 
@@ -198,7 +198,7 @@ function AdminRestaurants() {
 
         try {
             const response = await fetch(
-                `${import.meta.env.VITE_API_URL || (import.meta.env.VITE_API_URL || "http://localhost:5000")}/api/restaurants/${id}`,
+                `http://localhost:5000/api/restaurants/${id}`,
                 {
                     method: "DELETE"
                 }
@@ -268,7 +268,7 @@ function AdminRestaurants() {
                         className="admin-refresh-button"
                         onClick={fetchRestaurants}
                     >
-                        â†» Refresh
+                        ↻ Refresh
                     </button>
 
                     <button
@@ -301,7 +301,7 @@ function AdminRestaurants() {
                             className="admin-close-button"
                             onClick={handleCloseForm}
                         >
-                            Ã—
+                            ×
                         </button>
 
                     </div>
@@ -572,7 +572,7 @@ function AdminRestaurants() {
                                             ) : (
 
                                                 <div className="admin-no-image">
-                                                    ðŸ½ï¸
+                                                    🍽️
                                                 </div>
 
                                             )}
@@ -618,7 +618,7 @@ function AdminRestaurants() {
                                             {/* Location */}
 
                                             <p className="admin-restaurant-location">
-                                                ðŸ“{" "}
+                                                📍{" "}
                                                 {
                                                     restaurant.location
                                                 }
@@ -629,21 +629,21 @@ function AdminRestaurants() {
                                             <div className="admin-restaurant-info">
 
                                                 <span>
-                                                    â­{" "}
+                                                    ⭐{" "}
                                                     {
                                                         restaurant.rating
                                                     }
                                                 </span>
 
                                                 <span>
-                                                    ðŸ•’{" "}
+                                                    🕒{" "}
                                                     {
                                                         restaurant.deliveryTime
                                                     }
                                                 </span>
 
                                                 <span>
-                                                    â‚¹
+                                                    ₹
                                                     {
                                                         restaurant.deliveryFee
                                                     }
@@ -671,7 +671,7 @@ function AdminRestaurants() {
                                                         )
                                                     }
                                                 >
-                                                    âœï¸ Edit
+                                                    ✏️ Edit
                                                 </button>
 
                                                 <button
@@ -682,7 +682,7 @@ function AdminRestaurants() {
                                                         )
                                                     }
                                                 >
-                                                    ðŸ—‘ï¸ Delete
+                                                    🗑️ Delete
                                                 </button>
 
                                             </div>
@@ -704,4 +704,3 @@ function AdminRestaurants() {
 }
 
 export default AdminRestaurants;
-

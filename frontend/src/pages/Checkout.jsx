@@ -1,4 +1,4 @@
-﻿
+
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -142,7 +142,7 @@ function Checkout() {
             };
 
             const response = await fetch(
-                (import.meta.env.VITE_API_URL || (import.meta.env.VITE_API_URL || "http://localhost:5000")) + "/api/orders",
+                "http://localhost:5000/api/orders",
                 {
                     method: "POST",
                     headers: {
@@ -201,30 +201,30 @@ function Checkout() {
                     onClick={() => navigate("/")}
                     style={{ cursor: "pointer" }}
                 >
-                    ðŸ‘¨â€ðŸ³ <span>Foodie</span>
+                    👨‍🍳 <span>Foodie</span>
                 </div>
 
                 <div className="nav-links">
-                    <span onClick={() => navigate("/")}>ðŸ  Home</span>
-                    <span onClick={() => navigate("/")}>ðŸ´ Restaurants</span>
-                    <span>ðŸ·ï¸ Offers</span>
-                    <span onClick={() => navigate("/cart")}>ðŸ›’ Cart</span>
-                    <span onClick={() => navigate("/orders")}>ðŸ“¦ Orders</span>
+                    <span onClick={() => navigate("/")}>🏠 Home</span>
+                    <span onClick={() => navigate("/")}>🍴 Restaurants</span>
+                    <span>🏷️ Offers</span>
+                    <span onClick={() => navigate("/cart")}>🛒 Cart</span>
+                    <span onClick={() => navigate("/orders")}>📦 Orders</span>
                 </div>
             </nav>
 
             <main className="checkout-container">
                 <div className="checkout-title">
                     <div>
-                        <h1>Checkout ðŸ’³</h1>
+                        <h1>Checkout 💳</h1>
                         <p>Complete your order securely.</p>
                     </div>
-                    <span>ðŸ”’ Secure Checkout</span>
+                    <span>🔒 Secure Checkout</span>
                 </div>
 
                 {cartItems.length === 0 ? (
                     <div className="checkout-empty">
-                        <div className="checkout-empty-icon">ðŸ›’</div>
+                        <div className="checkout-empty-icon">🛒</div>
                         <h2>Your cart is empty</h2>
                         <p>Add some delicious food before checking out.</p>
                         <button
@@ -240,7 +240,7 @@ function Checkout() {
                             <div className="checkout-form">
                                 <div className="checkout-card">
                                     <div className="checkout-card-title">
-                                        <div className="checkout-icon">ðŸ“</div>
+                                        <div className="checkout-icon">📍</div>
                                         <div>
                                             <h2>Delivery Address</h2>
                                             <p>Where should we deliver your food?</p>
@@ -327,7 +327,7 @@ function Checkout() {
 
                                 <div className="checkout-card">
                                     <div className="checkout-card-title">
-                                        <div className="checkout-icon">ðŸ’³</div>
+                                        <div className="checkout-icon">💳</div>
                                         <div>
                                             <h2>Payment Method</h2>
                                             <p>Select how you want to pay</p>
@@ -347,7 +347,7 @@ function Checkout() {
                                             onChange={(e) => setPaymentMethod(e.target.value)}
                                         />
                                         <div>
-                                            <strong>ðŸ’µ Cash on Delivery</strong>
+                                            <strong>💵 Cash on Delivery</strong>
                                             <small>Pay when your order arrives</small>
                                         </div>
                                     </label>
@@ -365,7 +365,7 @@ function Checkout() {
                                             onChange={(e) => setPaymentMethod(e.target.value)}
                                         />
                                         <div>
-                                            <strong>ðŸ’³ Credit / Debit Card</strong>
+                                            <strong>💳 Credit / Debit Card</strong>
                                             <small>Visa, Mastercard and more</small>
                                         </div>
                                     </label>
@@ -383,7 +383,7 @@ function Checkout() {
                                             onChange={(e) => setPaymentMethod(e.target.value)}
                                         />
                                         <div>
-                                            <strong>ðŸ“± UPI</strong>
+                                            <strong>📱 UPI</strong>
                                             <small>Google Pay, PhonePe, Paytm</small>
                                         </div>
                                     </label>
@@ -403,11 +403,11 @@ function Checkout() {
 
                                             <div>
                                                 <h4>{item.name}</h4>
-                                                <span>Ã— {item.quantity}</span>
+                                                <span>× {item.quantity}</span>
                                             </div>
 
                                             <strong>
-                                                â‚¹{Number(item.price) * Number(item.quantity)}
+                                                ₹{Number(item.price) * Number(item.quantity)}
                                             </strong>
                                         </div>
                                     ))}
@@ -417,18 +417,18 @@ function Checkout() {
 
                                 <div className="checkout-summary-row">
                                     <span>Subtotal</span>
-                                    <span>â‚¹{subtotal.toFixed(2)}</span>
+                                    <span>₹{subtotal.toFixed(2)}</span>
                                 </div>
 
                                 <div className="checkout-summary-row">
                                     <span>Delivery Fee</span>
-                                    <span>â‚¹{deliveryFee.toFixed(2)}</span>
+                                    <span>₹{deliveryFee.toFixed(2)}</span>
                                 </div>
 
                                 {discount > 0 && (
                                     <div className="checkout-summary-row checkout-discount">
                                         <span>Discount</span>
-                                        <span>-â‚¹{discount.toFixed(2)}</span>
+                                        <span>-₹{discount.toFixed(2)}</span>
                                     </div>
                                 )}
 
@@ -436,7 +436,7 @@ function Checkout() {
 
                                 <div className="checkout-total">
                                     <span>Total</span>
-                                    <strong>â‚¹{total.toFixed(2)}</strong>
+                                    <strong>₹{total.toFixed(2)}</strong>
                                 </div>
 
                                 <button
@@ -444,7 +444,7 @@ function Checkout() {
                                     className="place-order-button"
                                     disabled={placingOrder}
                                 >
-                                    {placingOrder ? "Placing Order..." : "Place Order â†’"}
+                                    {placingOrder ? "Placing Order..." : "Place Order →"}
                                 </button>
 
                                 <button
@@ -452,11 +452,11 @@ function Checkout() {
                                     className="back-cart-button"
                                     onClick={() => navigate("/cart")}
                                 >
-                                    â† Back to Cart
+                                    ← Back to Cart
                                 </button>
 
                                 <div className="checkout-security">
-                                    ðŸ”’ Your payment information is secure
+                                    🔒 Your payment information is secure
                                 </div>
                             </aside>
                         </div>
@@ -468,5 +468,3 @@ function Checkout() {
 }
 
 export default Checkout;
-
-

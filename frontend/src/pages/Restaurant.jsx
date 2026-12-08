@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 function Restaurant() {
@@ -23,7 +23,7 @@ function Restaurant() {
 
                 // Get all restaurants
                 const restaurantResponse = await fetch(
-                    (import.meta.env.VITE_API_URL || (import.meta.env.VITE_API_URL || "http://localhost:5000")) + "/api/restaurants"
+                    "http://localhost:5000/api/restaurants"
                 );
 
                 const restaurantData =
@@ -61,7 +61,7 @@ function Restaurant() {
 
                 // Get foods for this restaurant
                 const foodResponse = await fetch(
-                    `${import.meta.env.VITE_API_URL || (import.meta.env.VITE_API_URL || "http://localhost:5000")}/api/foods/restaurant/${foundRestaurant._id}`
+                    `http://localhost:5000/api/foods/restaurant/${foundRestaurant._id}`
                 );
 
                 const foodData =
@@ -186,11 +186,11 @@ function Restaurant() {
                             navigate("/")
                         }
                     >
-                        â† Back to Home
+                        ← Back to Home
                     </button>
 
                     <div className="restaurant-error">
-                        <div>ðŸ½ï¸</div>
+                        <div>🍽️</div>
 
                         <h2>
                             {error ||
@@ -234,7 +234,7 @@ function Restaurant() {
                         navigate("/")
                     }
                 >
-                    â† Back to Restaurants
+                    ← Back to Restaurants
                 </button>
 
                 {/* =========================
@@ -257,7 +257,7 @@ function Restaurant() {
                                     }
                                 />
                             ) : (
-                                "ðŸ½ï¸"
+                                "🍽️"
                             )}
 
                         </div>
@@ -277,28 +277,28 @@ function Restaurant() {
                             <div className="restaurant-meta">
 
                                 <span>
-                                    â­{" "}
+                                    ⭐{" "}
                                     {
                                         restaurant.rating
                                     }
                                 </span>
 
                                 <span>
-                                    ðŸ´{" "}
+                                    🍴{" "}
                                     {
                                         restaurant.cuisine
                                     }
                                 </span>
 
                                 <span>
-                                    ðŸ•’{" "}
+                                    🕒{" "}
                                     {
                                         restaurant.deliveryTime
                                     }
                                 </span>
 
                                 <span>
-                                    ðŸ›µ â‚¹
+                                    🛵 ₹
                                     {
                                         restaurant.deliveryFee
                                     } delivery
@@ -315,7 +315,7 @@ function Restaurant() {
                     <div className="restaurant-offer">
 
                         <strong>
-                            ðŸŽ‰ Special Offer
+                            🎉 Special Offer
                         </strong>
 
                         <span>
@@ -361,7 +361,7 @@ function Restaurant() {
                         <div className="restaurant-empty-menu">
 
                             <div>
-                                ðŸ½ï¸
+                                🍽️
                             </div>
 
                             <h3>
@@ -415,13 +415,13 @@ function Restaurant() {
                                             ) : (
 
                                                 <div className="menu-no-image">
-                                                    ðŸ½ï¸
+                                                    🍽️
                                                 </div>
 
                                             )}
 
                                             <span className="menu-rating">
-                                                â­{" "}
+                                                ⭐{" "}
                                                 {
                                                     food.rating
                                                 }
@@ -466,7 +466,7 @@ function Restaurant() {
                                             <div className="menu-bottom">
 
                                                 <strong>
-                                                    â‚¹
+                                                    ₹
                                                     {
                                                         food.price
                                                     }
@@ -504,4 +504,3 @@ function Restaurant() {
 }
 
 export default Restaurant;
-
