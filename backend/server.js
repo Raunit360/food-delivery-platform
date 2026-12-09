@@ -16,7 +16,7 @@ const foodRoutes = require("./routes/food");
 const app = express();
 
 // ======================================================
-// ALLOWED ORIGINS (Local + Live Vercel Frontend)
+// ALLOWED ORIGINS (Local + All Vercel Deployment URLs)
 // ======================================================
 
 const envFrontendUrl = (process.env.FRONTEND_URL || "").trim().replace(/\/+$/, "");
@@ -25,11 +25,21 @@ const allowedOrigins = [
     "http://localhost:5173",
     "http://localhost:5174",
     "https://foodie-six-ashen.vercel.app",
+    "https://frontend-raunit360s-projects.vercel.app",
     envFrontendUrl
 ].filter(Boolean);
 
 const corsOptions = {
-    origin: allowedOrigins,
+    origin: (origin, callback) => {
+        if (
+            !origin ||
+            allowedOrigins.includes(origin) ||
+            origin.endsWith(".vercel.app")
+        ) {
+            return callback(null, true);
+        }
+        return callback(new Error("Not allowed by CORS"));
+    },
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"]
 };
